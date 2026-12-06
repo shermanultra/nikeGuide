@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nike — справочник</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --surface: #161616;
+      --surface-2: #1f1f1f;
+      --line: #262626;
+      --text: #f5f5f5;
+      --text-dim: #9a9a9a;
+      --accent: #ffffff;
+      --accent-text: #0d0d0d;
+      --hover: #222;
+      --overlay: rgba(0,0,0,.72);
+    }
+    body.light {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f2f2f2;
+      --line: #eaeaea;
+      --text: #111111;
+      --text-dim: #6b6b6b;
+      --accent: #111111;
+      --accent-text: #ffffff;
+      --hover: #f2f2f2;
+      --overlay: rgba(0,0,0,.45);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      transition: background .3s, color .3s;
+      min-height: 100vh;
+    }
+
+    /* ---------- Шапка ---------- */
+    header {
+      background: #111;
+      padding: 22px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .swoosh { width: 64px; height: auto; display: block; cursor: pointer; }
+    .theme-toggle {
+      position: absolute;
+      right: 32px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid #333;
+      background: transparent;
+      color: #fff;
+      font-size: 17px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, border-color .2s;
+    }
+    .theme-toggle:hover { background: #222; border-color: #555; }
+
+    /* ---------- Экраны ---------- */
+    .screen { display: none; }
+    .screen.visible { display: block; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 32px;
+    }
+
+    /* ---------- Главная ---------- */
+    .home-wrap {
+      min-height: calc(100vh - 88px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+    }
+    .tiles-main {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      width: 100%;
+      max-width: 1000px;
+    }
+    @media (max-width: 700px) {
+      .tiles-main { grid-template-columns: 1fr; }
+    }
+
+    .tile-big {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 40px;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      position: relative;
+      transition: transform .25s, border-color .25s, background .25s;
+      animation: fadeUp .5s ease backwards;
+    }
+    .tile-big:nth-child(1) { animation-delay: .06s; }
+    .tile-big:nth-child(2) { animation-delay: .12s; }
+    .tile-big:nth-child(3) { animation-delay: .18s; }
+    .tile-big:hover { transform: translateY(-6px); border-color: var(--text-dim); }
+    .tile-big .tile-name {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 700px) {
+      .tile-big .tile-name { font-size: 36px; }
+      .tile-big { min-height: 240px; padding: 32px; }
+    }
+    .tile-big .tile-count {
+      font-size: 14px;
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+    .tile-big .tile-arrow {
+      position: absolute;
+      right: 36px;
+      bottom: 40px;
+      font-size: 26px;
+      opacity: .45;
+      transition: transform .25s, opacity .25s;
+    }
+    .tile-big:hover .tile-arrow { transform: translateX(6px); opacity: 1; }
+    @media (max-width: 700px) {
+      .tile-big .tile-arrow { right: 28px; bottom: 32px; }
+    }
+
+    .tile-big.tile-history {
+      grid-column: 1 / -1;
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      min-height: 220px;
+    }
+    .tile-big.tile-history:hover { border-color: var(--accent); }
+    .tile-big.tile-history .tile-count { color: var(--accent-text); opacity: .6; }
+    .tile-big.tile-history .tile-arrow { color: var(--accent-text); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- Назад ---------- */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-dim);
+      cursor: pointer;
+      padding: 8px 0;
+      margin-bottom: 24px;
+      transition: color .18s;
+    }
+    .back-link:hover { color: var(--text); }
+
+    .page-title {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+    }
+
+    /* ---------- Вкладки ---------- */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text-dim);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all .18s;
+    }
+    .tab-btn:hover { border-color: var(--text-dim); color: var(--text); }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.visible { display: block; }
+
+    /* ---------- Поиск ---------- */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 20px;
+      max-width: 420px;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 44px 13px 16px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: border-color .18s, background .18s;
+    }
+    .search-input::placeholder { color: var(--text-dim); }
+    .search-input:focus { border-color: var(--text-dim); }
+    .search-input::-webkit-search-cancel-button { cursor: pointer; }
+    .search-icon {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      opacity: .5;
+      pointer-events: none;
+    }
+
+    /* ---------- Плитки моделей ---------- */
+    .tiles-models {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 900px) { .tiles-models { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .tiles-models { grid-template-columns: 1fr; } }
+
+    .tile-model {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      text-align: left;
+      padding: 0;
+      transition: transform .22s, border-color .22s;
+      animation: fadeUp .4s ease backwards;
+    }
+    .tile-model:hover { transform: translateY(-4px); border-color: var(--text-dim); }
+    .tile-model .thumb-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-dim);
+      font-size: 13px;
+      overflow: hidden;
+    }
+    .tile-model .thumb-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+    .tile-model:hover .thumb-photo img { transform: scale(1.04); }
+    .tile-model .tile-info {
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .tile-model .m-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .tile-model .m-tag { font-size: 12.5px; color: var(--text-dim); min-height: 1px; }
+    .tile-model .m-arrow {
+      font-size: 20px;
+      opacity: .4;
+      flex-shrink: 0;
+      transition: transform .22s, opacity .22s;
+    }
+    .tile-model:hover .m-arrow { transform: translateX(4px); opacity: 1; }
+
+    /* ---------- Плитки технологий ---------- */
+    .tile-tech {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeUp .4s ease backwards;
+    }
+    .tile-tech .t-tech-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .tile-tech .t-tech-text {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text);
+      opacity: .85;
+    }
+    .tile-tech .t-tech-models {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* ---------- Пустое состояние ---------- */
+    .empty-state {
+      border: 1px dashed var(--line);
+      border-radius: 18px;
+      padding: 60px 32px;
+      text-align: center;
+      color: var(--text-dim);
+    }
+    .empty-state .empty-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+      opacity: .5;
+    }
+    .empty-state .empty-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .empty-state .empty-text {
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    /* ---------- Карточка ---------- */
+    .model-view { max-width: 900px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 40px;
+      animation: fadeUp .28s ease;
+    }
+    @media (max-width: 700px) { .card { padding: 24px; } }
+    .card .photo {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      background: var(--surface-2);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-dim);
+      font-size: 14px;
+      margin-bottom: 32px;
+      overflow: hidden;
+    }
+    .card .photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .card .photo:hover img { transform: scale(1.03); }
+    .card h2 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 700px) { .card h2 { font-size: 28px; } }
+    .tags { margin-bottom: 32px; }
+    .tag {
+      display: inline-block;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin: 0 8px 8px 0;
+    }
+    .card .section {
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .card .section:last-child { margin-bottom: 0; }
+    .card h4 {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+    }
+    .card p { font-size: 16px; line-height: 1.7; color: var(--text); opacity: .9; }
+
+    /* ---------- История модели ---------- */
+    .card .story-section {
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .card .story-section h4 {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--text-dim);
+      margin-bottom: 10px;
+    }
+    .card .story-section p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text);
+      opacity: .9;
+      margin-bottom: 12px;
+    }
+    .card .story-section p:last-child { margin-bottom: 0; }
+
+    /* ---------- История Nike ---------- */
+    .history-view { max-width: 860px; }
+
+    .history-intro {
+      font-size: 18px;
+      line-height: 1.75;
+      color: var(--text);
+      opacity: .9;
+      margin-bottom: 40px;
+    }
+    .history-intro p { margin-bottom: 18px; }
+
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+      border-left: 1px solid var(--line);
+      margin-top: 16px;
+    }
+    .timeline-item {
+      position: relative;
+      padding-bottom: 36px;
+      animation: fadeUp .5s ease backwards;
+      cursor: pointer;
+      border-radius: 8px;
+      padding-left: 12px;
+      margin-left: -12px;
+      transition: background .18s;
+    }
+    .timeline-item:hover { background: var(--hover); }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -49px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+    .timeline-year {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+    .timeline-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .timeline-title .more-hint {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-dim);
+      opacity: .7;
+    }
+    .timeline-text {
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--text);
+      opacity: .85;
+    }
+
+    /* ---------- Модальное окно ---------- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+      transform: translateY(16px) scale(.98);
+      transition: transform .25s ease;
+    }
+    @media (max-width: 600px) {
+      .modal { padding: 28px; }
+    }
+    .modal-overlay.open .modal {
+      transform: translateY(0) scale(1);
+    }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .18s, border-color .18s;
+    }
+    .modal-close:hover { background: var(--hover); border-color: var(--text-dim); }
+
+    .modal-year {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+    .modal-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      padding-right: 40px;
+    }
+    .modal-text {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text);
+      opacity: .9;
+    }
+    .modal-text p { margin-bottom: 14px; }
+    .modal-text p:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <svg class="swoosh" id="logo" viewBox="0 0 100 36" xmlns="http://www.w3.org/2000/svg" aria-label="Nike">
+    <path fill="#ffffff" d="M100 0L26.5 30.9C20.6 33.4 15.7 34.6 11.7 34.6C7.1 34.6 3.7 33.2 1.7 30.4C-0.9 26.7 -0.1 20.9 3.7 14.8C6.4 10.5 10.2 6.3 14.6 2.4C13.1 4.9 9.4 12.4 14.1 16.2C16.1 17.8 19.3 18.3 23.4 17.6C25.1 17.3 27 16.7 29 15.9L100 0Z"/>
+  </svg>
+  <button class="theme-toggle" id="theme-toggle" title="Сменить тему">☀</button>
+</header>
+
+<!-- ============ ГЛАВНАЯ ============ -->
+<section class="screen visible" id="screen-home">
+  <div class="home-wrap">
+    <div class="tiles-main">
+      <button class="tile-big" data-cat="Обувь">
+        <div class="tile-name">Обувь</div>
+        <div class="tile-count" id="count-shoes"></div>
+        <span class="tile-arrow">→</span>
+      </button>
+      <button class="tile-big" data-cat="Текстиль">
+        <div class="tile-name">Текстиль</div>
+        <div class="tile-count" id="count-textile"></div>
+        <span class="tile-arrow">→</span>
+      </button>
+      <button class="tile-big tile-history" id="tile-history">
+        <div class="tile-name">История Nike</div>
+        <div class="tile-count">С 1964 года · как всё начиналось</div>
+        <span class="tile-arrow">→</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ КАТЕГОРИЯ ============ -->
+<section class="screen container" id="screen-category">
+  <button class="back-link" id="back-home">← На главную</button>
+  <h2 class="page-title" id="category-title">Обувь</h2>
+
+  <div class="tabs" id="category-tabs">
+    <button class="tab-btn active" data-tab="models">Модели</button>
+    <button class="tab-btn" data-tab="tech">Технологии</button>
+  </div>
+
+  <div class="tab-panel visible" id="panel-models">
+    <div class="search-wrap">
+      <input type="search" id="model-search" class="search-input" placeholder="Поиск по названию или технологии…" autocomplete="off">
+      <span class="search-icon">🔍</span>
+    </div>
+    <div class="tiles-models" id="tiles-models"></div>
+    <div class="empty-state" id="search-empty" style="display:none;">
+      <div class="empty-icon">🔎</div>
+      <div class="empty-title">Ничего не найдено</div>
+      <div class="empty-text">Попробуй другое название или технологию — например, «Air Max» или «Shox».</div>
+    </div>
+  </div>
+
+  <div class="tab-panel" id="panel-tech">
+    <div class="tiles-models" id="tiles-tech"></div>
+  </div>
+</section>
+
+<!-- ============ КАРТОЧКА ============ -->
+<section class="screen container" id="screen-model">
+  <div class="model-view">
+    <button class="back-link" id="back-to-category">← Назад к обуви</button>
+    <main class="card" id="card"></main>
+  </div>
+</section>
+
+<!-- ============ ИСТОРИЯ NIKE ============ -->
+<section class="screen container" id="screen-history">
+  <div class="history-view">
+    <button class="back-link" id="back-from-history">← На главную</button>
+    <h2 class="page-title">История Nike</h2>
+
+    <div class="history-intro">
+      <p>Nike — американский производитель спортивной одежды и обуви, основанный в 1964 году. Компания прошла путь от небольшого дистрибьютора японских кроссовок до одного из самых узнаваемых брендов в мире.</p>
+      <p>Для продавца полезно знать ключевые вехи: они помогают понимать, откуда взялись культовые модели и технологии, и увереннее рассказывать покупателям. Нажмите на любую веху, чтобы узнать подробнее.</p>
+    </div>
+
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ============ МОДАЛЬНОЕ ОКНО ============ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modal-close" aria-label="Закрыть">✕</button>
+    <div class="modal-year" id="modal-year"></div>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-text" id="modal-text"></div>
+  </div>
+</div>
+
+<script>
+  // ============================================
+  // ДАННЫЕ
+  // ============================================
+  const models = {
+    af1: {
+      name: "Air Force 1 '07",
+      category: "Обувь",
+      tags: ["air"],
+      photo: "af1.jpg",
+      story: "В 1982 году Nike выпустила Air Force 1 — первую баскетбольную модель с технологией Nike Air. Её разработал дизайнер Брюс Килгор, и с первого дня было ясно: это не просто кроссовки, а заявка на культовый статус.\nNike заявляла, что Air Force 1 на 30% лучше амортизирует удары и на 20% прочнее обычной обуви. Но игроки полюбили её не за цифры — за ощущение надёжности и комфорта, которое остаётся с тобой на площадке и за её пределами.\nК середине 80-х Air Force 1 вышла за пределы баскетбольного зала и стала частью улицы. В Нью-Йорке и Балтиморе белые «форсы» превратились в символ стиля, а вокруг Air Force 1 и Dunk выросла целая культура сникерхедов — людей, для которых кроссовки стали языком самовыражения.\nИмя модели — в честь самолёта президента США, Air Force One — с самого начала подчёркивало амбиции: быть первыми. В 1984 году Nike хотели снять модель с производства. Но было уже поздно — Air Force 1 стала частью культуры.\nСегодня Air Force 1 — это классика, которая подходит под всё: от джинсов до спортивных штанов. Модель, которая пережила десятилетия и осталась собой. Не просто обувь — часть истории.",
+      tech: "Nike Air — герметичная капсула с воздухом в подошве. Работает как пружина: гасит удар при шаге и возвращает энергию. Поэтому нога меньше устаёт за день.",
+      desc: "Классика с 1982 года. Кожаный верх, узнаваемый силуэт, подходит почти под всё. Покупатели часто берут как первую пару Nike.",
+      details: "Верх: натуральная кожа. Подошва: резина с классическим протектором."
+    },
+    dunk: {
+      name: "Nike Dunk Low",
+      category: "Обувь",
+      tags: ["Cushlon"],
+      photo: "dunk-low.jpg",
+      story: "В 1985 году Nike выпустила Dunk — и это была ставка не на технологии, а на цвета. Компания запустила программу College Colors: кроссовки в расцветках сильнейших баскетбольных университетов США. Слоган кампании звучал просто: «Be True to Your School». Модель создали всего за шесть недель, смешав элементы Legend, Terminator и Air Jordan 1.\nНо в баскетболе Dunk не взлетела. Игроки предпочитали другие модели, а яркие «университетские» цвета на паркете смотрелись слишком смело. Казалось, история закончилась, не начавшись. Но именно провал спас эту модель.\nВ 90-х скейтеры нашли Dunk в дисконтных магазинах. Она была дешёвой, плоская подошва давала отличное чувство доски, а прочный верх выдерживал трение. Скейт-сообщество фактически вернуло модель к жизни. Nike заметила это и в 2002 году запустила линейку Nike SB, переработав Dunk: добавила мягкий язык, дополнительную амортизацию и Zoom Air. Первые четыре профессиональных скейтера Nike SB — Дэнни Супа, Джино Януччи, Ричард Малдер и Риз Форбс — получили право на собственные расцветки.\nНастоящий взрыв случился в 2005 году. Коллаборация с Джеффом Стэплом — Dunk SB Low «Pigeon» — вызвала в Нью-Йорке очередь, которая переросла в беспорядки. Полиция арестовала около 20 человек, а New York Post вышла с заголовком «Sneaker Frenzy». С этого момента Dunk перестала быть просто обувью и стала объектом охоты коллекционеров.\nСегодня Dunk Low — это классика, которую носят все: от скейтеров до тех, кто просто ценит историю. Модель, которая доказала: иногда провал — это просто начало пути. И иногда, чтобы найти свою аудиторию, нужно сначала не понравиться той, для кого ты создавался.",
+      tech: "Dunk Low — это классическая амортизация Nike (пена в средней части подошвы) и прочный кожаный верх. Главное в ней — не технологии, а геометрия: плоская подошва с круговым протектором даёт отличное сцепление и чувство доски, за что модель и полюбили скейтеры.",
+      desc: "Dunk Low — это модель для тех, кто ценит культовые вещи с историей. Узнаваемый силуэт, контрастные цветовые блоки и прочная кожа делают её одной из самых универсальных в гардеробе. Подходит для повседневной носки.",
+      details: "Верх: натуральная и синтетическая кожа (в некоторых версиях — замша). Подошва: резина с классическим круговым протектором."
+    },
+    am1: {
+      name: "Air Max 1",
+      category: "Обувь",
+      tags: ["air max"],
+      photo: "am1.jpg",
+      story: "В 1987 году Nike выпустила Air Max 1 — кроссовки, которые навсегда изменили представление о том, какой может быть спортивная обувь. За их создание отвечал Тинкер Хэтфилд, архитектор по образованию, для которого дизайн всегда был смесью искусства и науки. В то время Nike уже использовала технологию Air, но подушка была спрятана внутри подошвы. Хэтфилд задался вопросом: что, если сделать невидимое видимым? Вдохновение он нашёл в Париже — в Центре Помпиду, здании, вывернутом наизнанку, где все коммуникации и трубы вынесены наружу и раскрашены в яркие цвета. Архитектура, которая ничего не прячет, поразила его. Вернувшись в штаб-квартиру Nike, Хэтфилд предложил вырезать часть пены в пятке, чтобы открыть взгляду воздушную капсулу. Многие считали идею слишком смелой, почти невозможной. Но технологи из лаборатории Nike как раз совершили прорыв, который позволил этой мечте стать реальностью. Air Max 1 стала первой моделью, где амортизация Nike Air была видна снаружи. Это был не просто дизайнерский жест — это был способ показать: комфорт, который ты чувствуешь, можно увидеть. С тех пор окно в пятке стало символом целой эпохи, а Air Max 1 — точкой отсчёта для всей легендарной линейки. Сегодня Air Max 1 — это классика, которую носят и спортсмены, и коллекционеры, и те, кто просто ценит историю. Модель, которая доказала: иногда, чтобы совершить революцию, достаточно показать то, что всегда было внутри.",
+      tech: "Air Max — это видимая амортизация. Воздушная капсула в подошве не спрятана внутри, а открыта взгляду: часть пены убрали, чтобы её было видно. Работает как пружина — гасит удар при шаге и возвращает энергию. Главное отличие от обычного Nike Air: комфорт здесь можно не только почувствовать, но и увидеть.",
+      desc: "Видимая подушка Air в пятке — не просто технология, а узнаваемый силуэт, который видно издалека. Подходит для повседневной носки, хорошо смотрится с джинсами и спортивными штанами. Хороший выбор для тех, кто хочет комфорт и историю в одной паре.",
+      details: "Верх: сетка с замшевыми и кожаными вставками — дышит, но держит форму. Подошва: резина с классическим протектором и видимой капсулой Air в пятке. Посадка: в размер, для широкой стопы лучше +0.5."
+    },
+    am90: {
+      name: "Air Max 90",
+      category: "Обувь",
+      tags: ["air max"],
+      photo: "airmax90.jpg",
+      story: "В 1990 году Nike выпустила Air Max 90 — модель, которую при первом взгляде описывали двумя словами: «кроссовки, которые выглядят быстро». За их создание снова отвечал Тинкер Хэтфилд, и перед ним стояла непростая задача: не просто повторить успех Air Max 1, а превзойти его. Хэтфилд отталкивался от Air Max 1987 года и Air Max Light 1989-го, но пошёл дальше. Он увеличил воздушную капсулу, сделал её ещё более заметной и добавил тот самый ярко-красный акцент. Этот цвет стал настолько узнаваемым, что сегодня он неотделим от модели. Оригинальное название — Air Max III — сменилось на Air Max 90 только в 2000 году, когда кроссовки переиздали и назвали в честь года выхода. С тех пор Air Max 90 перестали быть просто беговой моделью. Они стали холстом — у этой модели бесконечный запас возможностей. Air Max 90 — это не просто кроссовки, которые носят уже больше тридцати лет. Это модель, которая пережила десятки коллабораций и переосмыслений, но осталась собой. Классика, которая с каждым годом становится только значимее.",
+      tech: "Air Max — это видимая амортизация. Воздушная капсула в подошве не спрятана внутри, а открыта взгляду: часть пены убрали, чтобы её было видно. Работает как пружина — гасит удар при шаге и возвращает энергию. Главное отличие от обычного Nike Air: комфорт здесь можно не только почувствовать, но и увидеть.",
+      desc: "Air Max 90 — это модель, которую покупатели узнают с первого взгляда. Крупная видимая подушка Air и ретро-силуэт делают её одной из самых узнаваемых в линейке. Подходит для повседневной носки, хорошо смотрится с джинсами, спортивными штанами и даже с более строгими образами. Хороший выбор для тех, кто хочет не просто комфорт, а вещь с историей и характером.",
+      details: "Верх: сетка с кожаными и замшевыми вставками — дышит и держит форму. Подошва: резина с классическим протектором и видимой капсулой Air в пятке. Посадка: в размер, для широкой стопы лучше +0.5."
+    },
+    am95: {
+      name: "Air Max 95",
+      category: "Обувь",
+      tags: ["air max"],
+      photo: "airmax95.jpg",
+      story: "В 1995 году Nike выпустила Air Max 95 — и кроссовки перестали быть просто спортивной обувью. Слоистый верх, отсылки к анатомии и неоновый жёлтый сделали её мгновенно узнаваемой. Но главное было не в цвете, а в идее. Дизайнер Серхио Лозано вдохновлялся дождём, размывающим слои земли, и книгой по анатомии. Верх повторяет мышцы и кожу, шнуровка — рёбра, подошва — позвоночник. Это была не просто обувь, а тело, собранное из слоёв. И это тело сразу стало частью улицы. Air Max 95 стала первой беговой моделью Nike с видимой Air-капсулой в носке. Двойная амортизация дала бегунам больше комфорта, а футуристичный силуэт сделал её выбором и спортсменов, и тех, кто далёк от спорта. С тех пор Air Max 95 переиздавали, переосмысляли, выпускали в новых цветах. Но она осталась собой — моделью, которая доказала: кроссовки могут быть не только удобными, но и смелыми — и культурно значимыми.",
+      tech: "Капсулы-Air находятся и в пятке, и в передней части стопы. Это была первая беговая модель Nike с видимым Air в носке: подошва лучше гасит удар и поддерживает стопу на каждом шаге.",
+      desc: "Air Max 95 — это модель для тех, кто ценит культуру. Слоистый верх, отсылки к анатомии и двойная Air-амортизация делают её одной из самых узнаваемых в линейке. Подходит для повседневной носки, хорошо смотрится с джинсами, спортивными штанами и уличными образами. Хороший выбор для покупателя, который хочет не просто удобную пару, а вещь с историей и смелым дизайном.",
+      details: "Верх: сетка с кожаными и синтетическими вставками — дышит и держит форму. Подошва: резина с видимыми Air-капсулами в пятке и носке. Посадка: в размер, для широкой стопы лучше +0.5."
+    },
+    am97: {
+      name: "Air Max 97",
+      category: "Обувь",
+      tags: ["air max"],
+      photo: "airmax97.jpg",
+      story: "В 1997 году Nike выпустила Air Max 97 — и в мире кроссовок появилась модель, которую сначала не поняли. Серебристый верх, отражающий свет, обтекаемые линии, скрытая шнуровка — она выглядела так, будто прилетела из будущего. Но главное было не в облике, а внутри подошвы. Air Max 97 стала первой моделью, в которой капсула Air прошла по всей длине стопы — от пятки до носка. Раньше амортизация жила в пятке, а носок оставался почти без поддержки. Теперь воздух работал на каждом шаге: мягко гасил удар при приземлении и равномерно распределял нагрузку по всей стопе. Это была не просто эволюция — это был новый уровень комфорта. Дизайнер Кристиан Трессер создавал модель, вдохновляясь каплей воды, падающей в пруд, и деталями горных велосипедов. Металлический блеск, обтекаемые линии — всё это подчёркивало ощущение скорости. Но по-настоящему Air Max 97 раскрылась в Италии: в конце 90-х в Милане и Риме «серебряные» (La Silver) стали частью субкультур. Их носили диджеи, graffiti-райтеры, модели и футболисты. Кроссовки стали символом свободы и будущего. С тех пор Air Max 97 переиздавали, переосмысляли и выпускали в десятках цветов. Но она осталась собой — моделью, которая доказала: иногда достаточно одного технологического прорыва, чтобы вещь стала культовой. И иногда этот прорыв — просто воздух, который наконец прошёл по всей стопе.",
+      tech: "Air Max 97 — первая модель с полноразмерной видимой Air-капсулой по всей длине стопы, от пятки до носка. Это даёт более мягкую амортизацию и равномерную поддержку на каждом шаге — не только в пятке, но и в передней части стопы.",
+      desc: "Air Max 97 — это модель для тех, кто ценит культовые вещи. Серебристый отражающий верх, обтекаемый силуэт и полная видимая Air-амортизация делают её одной из самых узнаваемых в линейке. Подходит для повседневной носки, хорошо смотрится с уличными образами и минималистичным стилем. Хороший выбор для покупателя, который хочет пару с историей и характером.",
+      details: "Верх: синтетическая кожа и сетка с отражающими элементами — заметна в темноте. Подошва: резина с полноразмерной видимой Air-капсулой. Посадка: в размер, для широкой стопы лучше +0.5."
+    },
+    plus: {
+      name: "Nike Plus",
+      category: "Обувь",
+      tags: ["air max TN"],
+      photo: "airmax-tn-plus.jpeg",
+      story: "В 1998 году Nike выпустила Air Max Plus — и в мире кроссовок появилась модель, которая стала не просто обувью, а частью идентичности. В Британии, Франции и Австралии её знают под коротким именем «Tn». В Британии её полюбили представители гаража и грайма, во Франции — уличные команды, а в Австралии она стала легендой западного Сиднея. Но там же, в Австралии, у модели появилась и тёмная сторона: её облюбовали уличные банды и группировки «эшей» (eshays). Кроссовки стали настолько ценными в криминальной среде, что их отбирали прямо на улицах. В 2017 году в Сиднее 12-летний ударил ножом 10-летнего, чтобы забрать его TN. А в апреле 2018 года 13-летнего мальчика атаковали и укусили в торговом центре, пытаясь украсть его пару — иронично, что обувь оказалась подделкой, купленной в Таиланде. В 2015 году бар The Bank в Ньютауне отказал посетителю в входе из-за nike plus, заявив, что «почти каждый, кого я поймал на продаже наркотиков или драке, был в этой обуви». А в 2019 году отель Marsden Brewhouse в Сиднее повесил табличку о запрете TNs и Air Max, что вызвало общественный резонанс, и владелец быстро отменил правило. Дизайн тоже был неслучайным. Шон Макдауэлл, создавая модель, вдохновлялся закатом во Флориде: плавные линии верха — это пальмы и небо, а пластиковая поддержка в пятке — хвост кита. Логотип Swoosh он нарисовал от руки, слегка кривоватым — и это стало частью характера модели. Технология Tuned Air с двумя противоположными полусферами дала стабильность и амортизацию. Но главное — Air Max Plus доказала: чтобы стать культовой, не обязательно быть недоступной. Иногда достаточно быть своей. У каждой культовой вещи есть две стороны.",
+      tech: "Tuned Air (Tn) — это две противоположные полусферы в подошве, которые работают как система стабилизации. Они адаптируются под давление стопы, обеспечивая поддержку и амортизацию там, где это нужно. В отличие от классического Air, здесь акцент не только на мягкости, но и на устойчивости.",
+      desc: "Air Max Plus — это модель для тех, кто ценит культовые вещи с историей. Плавные линии верха, отсылки к закату Флориды и технология Tuned Air делают её одной из самых узнаваемых в линейке. Подходит для повседневной носки, отлично смотрится в уличных образах и стиле стритвир. Хороший выбор для покупателя, который хочет не просто удобную пару, а вещь с характером и легендой.",
+      details: "Верх: синтетическая сетка с TPU-вставками и градиентным переходом цвета. Подошва: резина с видимыми Air-капсулами Tuned Air."
+    },
+    shox: {
+      name: "Nike Shox TL",
+      category: "Обувь",
+      tags: ["shox"],
+      photo: "shoxTL.jpg",
+      story: "В 2003 году Nike выпустила Shox TL — модель, которая выглядела так, будто её собрали в будущем. Вместо привычной пены или воздуха в подошве — колонны. Механическая амортизация, которую Nike пыталась довести до ума почти двадцать лет.\nИстория Shox началась в 1984 году, когда инженеры Nike впервые задумались о механической амортизации. Они пробовали стальные пружины, многослойные лепестки, разные формы колонн. Только в 1997 году появилась рабочая версия — с двумя пластинами и пенными колоннами, а в 2000-м вышла первая модель R4. Shox TL стала следующим шагом: колонны протянули по всей длине подошвы, а не только в пятке. Несмотря на внушительный вес, её хвалили за удивительно плавный ход.\nНо настоящая жизнь Shox TL началась не на беговой дорожке. В Европе она понравилась футбольным фанатам и представителям маргинальной молодёжи — модель стала частью уличной идентичности. В 2019 году её вернул в игру рэпер Skepta, выпустив коллаборацию, а сама модель к тому моменту уже была переиздана как икона 2000-х. Сегодня Shox TL — это не просто кроссовки с колоннами. Это вещь, которая напоминает: иногда будущее выглядит именно так — странно, смело и ни на что не похоже.",
+      tech: "Nike Shox — это механическая амортизация. Вместо воздуха или пены в подошве работают упругие колонны из специального полимера. При шаге они сжимаются, гася удар, а затем возвращают энергию. В Shox TL колонны идут по всей длине стопы, а в пятке добавлена TPU-пластина для боковой стабильности.",
+      desc: "Shox TL — это модель для тех, кто не боится выделяться. Колонны Shox, футуристичный силуэт и отсылки к 2000-м делают её одной из самых узнаваемых в линейке. Подходит для повседневной носки.",
+      details: "Верх: сетка с синтетическими накладками и TPU-каркасом. Подошва: колонны Nike Shox по всей длине, TPU-пластина в пятке, резиновая подошва Waffle."
+    },
+    shoxr4: {
+      name: "Nike Shox R4",
+      category: "Обувь",
+      tags: ["shox"],
+      photo: "ShoxR4.jpg",
+      story: "В 2000 году Nike выпустила Shox R4 — и это был не просто кроссовок, а послание из будущего. Четыре колонны в пятке, футуристичные линии, синтетический верх с лазерной перфорацией — R4 выглядела так, будто её собрали для космонавтов. Впрочем, так и было: при создании модели дизайнеры вдохновлялись скафандрами и снаряжением астронавтов.\nЭто была первая модель Shox, выпущенная для массового рынка. Механическая амортизация работала не как пена или воздух: колонны из высокоплотного полиуретана сжимались при шаге и возвращали энергию обратно, распределяя нагрузку и снижая давление на суставы. В пятке стояла пластина-модератор для стабильности, а на подошве — модифицированный вафельный протектор для сцепления. Сама конструкция была результатом почти двадцати лет экспериментов Nike: инженеры пробовали стальные пружины, многослойные лепестки и разные формы колонн, прежде чем нашли рабочую формулу — две пластины и упругие пеноматериалы, которые работают как пружина.\nНо настоящая любовь к Shox R4 вспыхнула не в США. Модель стала культовой среди латиноамериканской аудитории — особенно в Нью-Йорке и Пуэрто-Рико. Для многих она была не просто кроссовками, а способом показать, кто ты и откуда. Эта связь оказалась настолько сильной, что Nike до сих пор возвращается к R4, выпуская новые версии для этого сообщества.",
+      tech: "Nike Shox — это механическая амортизация. Вместо воздуха или пены в подошве работают упругие колонны из специального полимера. При шаге они сжимаются, гася удар, а затем возвращают энергию. В Shox R4 четыре колонны стоят в пятке, а пластина-модератор добавляет стабильности.",
+      desc: "Shox R4 — это модель для тех, кто не боится выделяться. Колонны Shox, футуристичный силуэт и отсылки к 2000-м делают её одной из самых узнаваемых в линейке. Подходит для повседневной носки, отлично смотрится в уличных образах.",
+      details: "Верх: синтетика и текстиль с лазерной перфорацией для вентиляции. Подошва: четыре колонны Nike Shox в пятке, пластина-модератор, резиновая подошва Waffle."
+    },
+    amdn: {
+      name: "Nike Air Max DN",
+      category: "Обувь",
+      tags: ["Dynamic Air"],
+      photo: "nikeDn.jpg",
+      story: "В 2024 году Nike выпустила Air Max DN — и это был не просто очередной релиз в линейке Air Max. Это была первая модель за долгое время, где компания представила принципиально новую систему амортизации, а не просто переработала существующую.\nТехнология получила название Dynamic Air. Вместо одной капсулы или нескольких независимых подушек, инженеры Nike создали систему из двух наборов трубок с двойным давлением. В пятке давление выше, к середине стопы — ниже. Когда ты делаешь шаг, воздух внутри каждой пары трубок перераспределяется, подстраиваясь под твоё движение. Nike называет это «Dynamic Motion»: цель — сделать переход от пятки к носку максимально плавным, без резких толчков.\nВизуально DN тоже выделяется. Вместо привычной «подушки» в пятке — четыре отдельные трубки, которые видно снаружи. Верх из многослойной сетки с текстурным принтом, мягкая пена вокруг амортизации, светоотражающие детали. Модель задумывалась не как ретро-переиздание, а как современный лайфстайл-силуэт, который должен выглядеть технологично и носиться каждый день.\nAir Max DN — это не продолжение истории Air Max 1 или 97. Это попытка начать новую главу. И пока сложно сказать, станет ли она культовой, как её предшественники, но одно ясно точно: Nike всё ещё умеет удивлять.",
+      tech: "Dynamic Air — это система из двух наборов трубок с двойным давлением. В пятке давление выше, к середине стопы — ниже. При шаге воздух перераспределяется внутри каждой пары трубок, подстраиваясь под движение и обеспечивая плавный переход от пятки к носку. В отличие от классического Air, здесь важна не просто мягкость, а динамическая реакция на каждом этапе шага.",
+      desc: "Air Max DN — это модель для тех, кто хочет попробовать что-то новое. Футуристичный дизайн с четырьмя видимыми трубками Dynamic Air, лёгкий сетчатый верх и мягкая пена делают её комфортной на каждый день. Подходит для повседневной носки.",
+      details: "Верх: многослойная сетка с текстурным принтом и светоотражающими деталями. Подошва: пена с системой Dynamic Air (четыре трубки, два уровня давления), резиновая подошва для сцепления."
+    },
+    am270: {
+      name: "Nike Air Max 270",
+      category: "Обувь",
+      tags: ["air max"],
+      photo: "airmax270.jpg",
+      story: "В 2018 году Nike выпустила Air Max 270 — и это была не просто очередная модель в линейке Air Max. Это был первый кроссовок Nike, полностью созданный для повседневной жизни, а не для спорта. До этого все Air Max, даже самые культовые, рождались как беговые или баскетбольные модели, а потом уже перебирались на улицы. 270-я изначально задумывалась как лайфстайл-силуэт.\nГлавной особенностью стала капсула Air в пятке высотой 32 миллиметра — самая толстая на момент выхода модели, на 15% больше ближайшей по размеру у Nike. Инженеры лаборатории Air Design сомневались, что такую огромную камеру получится встроить в подошву, не нарушив естественный перекат стопы. Но команде под руководством дизайнера Дилана Рааша это удалось. Название «270» — это старое внутреннее прозвище модели Air Max 93. У неё воздушная подушка была видна на 270 градусов, поэтому дизайнеры Nike между собой называли её «270». Спустя годы это прозвище стало официальным именем новой модели.\nВерх 270-й тоже неслучаен. Вентиляционные разрезы на носке вдохновлены шевроном культовой ветровки Nike Windrunner, а общая конструкция отсылает к Air Max 93 и 180. Получилась модель, которая выглядит как сплав наследия и современности.\nAir Max 270 — это не про рекорды на дорожке. Это про комфорт на весь день, узнаваемый силуэт и огромную подушку, которую видно издалека. И именно поэтому она так полюбилась покупателям.",
+      tech: "Max Air 270 — это самая большая капсула Air в пятке на момент выхода модели, высотой 32 мм. Она даёт мягкую амортизацию на каждый день. В отличие от спортивных Air Max, здесь акцент не на возврате энергии для бега, а на комфорте при ходьбе и долгом ношении.",
+      desc: "Air Max 270 — это модель для тех, кто ценит комфорт и узнаваемый стиль. Огромная капсула Air в пятке, дышащий верх и мягкая пена делают её удобной на весь день. Подходит для повседневной носки, хорошо смотрится с джинсами, спортивными штанами и городскими образами. Хороший выбор для покупателя, которому нужна удобная пара на каждый день с характерным силуэтом.",
+      details: "Верх: сетка и синтетические материалы, конструкция в стиле «носок» для плотного облегания. Подошва: пена двойной плотности и капсула Max Air 270 в пятке."
+    },
+    ltd3: {
+      name: "Nike Air Max LTD 3",
+      category: "Обувь",
+      tags: ["air max"],
+      photo: "ltd3.jpg",
+      story: "В 2018 году Nike выпустила Air Max LTD 3 — и это была не просто очередная модель в линейке Air Max. Это был кроссовок, созданный для повседневной жизни, а не для спорта. В отличие от многих Air Max, которые рождались как беговые или баскетбольные модели, LTD 3 изначально задумывалась как обувь для города и долгих прогулок.\nИстория линейки LTD началась в 2002 году, а третья версия появилась позже, вобрав в себя ДНК классических Air Max. Дизайн создавала Кирстен Шамбра Стивенс, вдохновляясь винтажными моделями Nike, но переосмыслив их в более гладком и современном ключе. Верх из кожи с прошитыми накладками со временем становится мягче, принимая форму стопы.\nГлавное в LTD 3 — это видимая капсула Max Air в пятке. Та самая технология, которая когда-то произвела революцию, позволив не только почувствовать комфорт, но и увидеть его. Пена в промежуточной подошве добавляет мягкости, а гибкие канавки на подошве дают стопе двигаться естественно. Это не спортивная модель для рекордов — это обувь для повседневной носки, которая остаётся удобной на весь день.\nLTD 3 — это Air Max без пафоса. Модель, которая доказывает: иногда не нужно быть самым громким, чтобы быть по-настоящему удобным и любимым.",
+      tech: "Max Air — это видимая капсула с воздухом в пятке. Она гасит удар при шаге и возвращается в форму, обеспечивая мягкую амортизацию на весь день. В LTD 3 к ней добавлена пена в промежуточной подошве для дополнительного комфорта и гибкие канавки для естественного движения стопы.",
+      desc: "Air Max LTD 3 — это модель для тех, кто ценит комфорт и спокойный стиль. Кожаный верх, видимая капсула Max Air в пятке и мягкая пена делают её удобной на каждый день. Подходит для повседневной носки, хорошо смотрится с джинсами и городскими образами. Хороший выбор для покупателя, которому нужна надёжная пара Air Max без лишнего шума.",
+      details: "Верх: кожа с прошитыми накладками, текстильная подкладка. Подошва: пена с видимой капсулой Max Air в пятке, резиновая подошва с гибкими канавками."
+    },
+    amivo: {
+      name: "Air Max IVO",
+      category: "Обувь",
+      tags: ["air max"],
+      photo: "amIVO.jpg",
+      story: "Nike Air Max IVO впервые появилась в каталоге Air Max в 2013 году как доступная повседневная модель, а не как технологическая новинка. Её дизайн представляет собой ремикс наследия 90-х: издание Sneaker Freaker назвало её «ребёнком любовного треугольника» между Air Max 90 и Triax 94. От первой модели она унаследовала общий силуэт и видимое окно Air в пятке, от второй — отдельные элементы верха. Верх обычно комбинированный: кожа и сетка, а подошва имеет вафельный протектор — ещё одну отсылку к классике Nike.",
+      tech: "Max Air — это видимая капсула с воздухом в пятке. Она гасит удар при шаге и возвращается в форму, обеспечивая мягкую амортизацию на весь день.",
+      desc: "Хороший вариант на каждый день в стиле 90-х.",
+      details: "Верх: кожа + текстиль. Подошва: пена с видимым баллоном Air Max в пятке."
+    },
+    courtvision: {
+      name: "Court Vision",
+      category: "Обувь",
+      tags: ["cupsole"],
+      photo: "courtVision.jpg",
+      story: "Nike Court Vision вышла в 2019 году как современная интерпретация баскетбольного силуэта 1980-х, а не как самостоятельная технологическая новинка. Её дизайн намеренно отсылает к Air Force 1, но предлагает более тонкую подошву, синтетический верх и доступную цену. Главное отличие — отсутствие амортизации Nike Air и пены: это чисто лайфстайл-модель для повседневной носки, а не для спорта. Верх обычно выполнен из синтетической кожи (иногда с добавлением переработанных материалов), подошва — резиновый cupsole с классическим протектором.",
+      tech: "Cupsole — это конструкция подошвы, в которой резиновая «чаша» охватывает стопу по бокам. Она даёт хорошую боковую стабильность и долговечность, но менее гибкая, чем подошвы из пены.",
+      desc: "Просто легенды. Хороший вариант на всякий случай в гардеробе.",
+      details: "Верх: синтетическая кожа + переработанные материалы. Подошва: резина."
+    },
+    p6000: {
+      name: "Nike P-6000",
+      category: "Обувь",
+      tags: ["foam"],
+      photo: "p6000.jpg",
+      story: "Nike P-6000 вышла в 2019 году как современный ремикс на беговое наследие 2000-х, а не как самостоятельная инновация. Её дизайн не копирует одну конкретную модель, а собирает черты двух архивных Pegasus — Pegasus 25 и Pegasus 2006, поэтому буква «P» в названии отсылает именно к линейке Pegasus. Главная фишка — слоистый верх из сетки и накладок с сетчатым «каркасом», который создаёт тот самый техничный Y2K-образ, плюс надпись Bowerman Series на язычке как дань уважения сооснователю Nike. Внутри — пенная межподошва для комфорта на каждый день и резиновая подошва с вафельным протектором в передней части, но без полноценной Air-амортизации, как у топовых беговых моделей.",
+      tech: "Используется обычная пеноматериал (Foam) для амортизации, без воздушных подушек или специальных эластичных материалов. Профессиональные обзоры отмечают, что в межподошве нет каких-либо специальных технологий Nike, но сама пена достаточно мягкая (по тестам мягче среднего уровня), поэтому ощущения при ходьбе очень комфортные. В некоторых обзорах также упоминается небольшая пластиковая стабилизирующая пластина (TPU/shank) в средней части стопы для дополнительной поддержки.",
+      desc: "Модель на каждый день.",
+      details: "Верх: кожа + синтетические накладки. Подошва: резина."
+    },
+    initiator: {
+      name: "Nike Initiator",
+      category: "Обувь",
+      tags: ["EVA"],
+      photo: "initiator.jpg",
+      story: "Nike Initiator изначально вышла как доступная начальная беговая модель с низкой стартовой ценой (около 50 евро), а точная дата релиза в источниках расходится — одни называют конец 2000-х, другие начало 2010-х. Её дизайн — это чистый язык Nike начала 2000-х: дышащая сетка, слоистые синтетические накладки и громоздкая подошва в стиле «dad shoe». В последние годы модель вернулась в поле зрения модной индустрии благодаря возрождению эстетики Y2K. Технологически она проста: обычная пена EVA (или Phylon) в межподошве без фирменных названий, резиновая подошва с канавками Flex Grooves для гибкости.",
+      tech: "EVA — это лёгкий и упругий пеноматериал, который используется в межподошве для базовой амортизации: он гасит удар при шаге, но со временем слёживается и не обладает таким возвратом энергии, как фирменные пены вроде React или ZoomX.",
+      desc: "Модель на каждый день в стиле беговых моделей 90-х годов.",
+      details: "Текстиль + резина."
+    },
+    v5: {
+      name: "Nike V5 RNR",
+      category: "Обувь",
+      tags: ["EVA"],
+      photo: "v5.jpg",
+      story: "Nike V5 RNR — это современная модель, которая намеренно стилизована под беговые кроссовки начала 2000-х (Y2K), а не является переизданием какой-то конкретной архивной пары. Её главная задача — предложить покупателю «папин кроссовок» (dad shoe) с массивной, но лёгкой пенной подошвой по доступной цене (около $95). Дизайн строится на сетчатом верхе с синтетическими накладками, металлизированных деталях и объёмном 3D-логотипе Swoosh, что создаёт ощущение технологичности нулевых. Технологически она проста: обычная пена в межподошве и резиновая подошва с канавками, вдохновлёнными той же эпохой, без фирменных амортизирующих систем вроде Air.",
+      tech: "EVA — это лёгкий и упругий пеноматериал, который используется в межподошве для базовой амортизации: он гасит удар при шаге, но со временем слёживается и не обладает таким возвратом энергии, как фирменные пены вроде React или ZoomX.",
+      desc: "Nike V5 RNR — это доступный повседневный ретро-раннер в стиле Y2K с лёгкой пенной подошвой и дышащим сетчатым верхом: комфортный на каждый день, но без фирменных амортизирующих технологий вроде Air, поэтому для спорта он не подходит.",
+      details: "Текстиль + резина."
+    },
+    cortez: {
+      name: "Nike Cortez",
+      category: "Обувь",
+      tags: ["sponge rubber"],
+      photo: "cortez.jpg",
+      story: "Nike Cortez — это первая беговая модель, в которой в полной мере проявился дизайнерский талант сооснователя Nike Билла Бауэрмана, и она стала первой беговой моделью Nike, объединившей полноразмерную межподошву со sponge rubber слоем, что обеспечило американским бегунам на длинные дистанции беспрецедентный уровень амортизации. В 1971 году влиятельный беговой журнал назвал её «самой популярной тренировочной моделью для длинных дистанций в США», и эта инновационная комбинация амортизации впоследствии стала отраслевым стандартом. С момента дебюта в 1972 году Cortez не только стала самой продаваемой беговой моделью Nike, но и благодаря дополнительной амортизации в области плюсны, усиленной амортизации пятки и подошве с рисунком «ёлочка» переопределила стандарты амортизации и сцепления того времени. Со временем она вышла за рамки бега и стала культурным символом: в 1994 году появилась в фильме «Форрест Гамп», а также глубоко интегрировалась в хип-хоп культуру западного побережья США и уличную моду. Сегодня Cortez по-прежнему остаётся классикой, которую носят во всём мире, а современные версии с кожей, замшей и другими материалами постоянно оптимизируются с учётом отзывов покупателей — например, расширяется носовая часть и усиливаются боковые панели для повышения комфорта и долговечности.",
+      tech: "Sponge rubber — это пористый резиновый материал, который использовался в межподошве Cortez для амортизации. Он мягче обычной резины, но со временем слёживается.",
+      desc: "Классическая пара для прогулок и повседневной носки. Рекомендуется брать на полразмера больше.",
+      details: "Кожа + резина."
+    },
+    blazer: {
+      name: "Nike Blazer",
+      category: "Обувь",
+      tags: ["vulcanized"],
+      photo: "ble.jpg",
+      story: "Nike Blazer дебютировала в декабре 1972 года как одна из первых баскетбольных моделей Nike и была названа в честь команды Portland Trail Blazers. Верх из телячьей кожи соединялся с резиновой подошвой методом вулканизации, что в то время могли делать лишь немногие японские заводы. Модель также стала первым опытом Nike в создании «игрокских эксклюзивов»: на пятке Blazer баскетболиста Джорджа Гервина было вышито его прозвище «ICEMAN». После утраты позиций на баскетбольной площадке прочный кожаный верх и плоская резиновая подошва привлекли скейтбордистов, и в 2005 году Nike SB выпустила специальную скейт-версию Blazer. Сегодня Blazer позиционируется как повседневная классика в ретро-стиле, но важно помнить: у оригинальной модели нет технологии Nike Air, амортизация обеспечивается резиновой подошвой и стелькой, поэтому она не подходит для интенсивных тренировок или длительного стояния. Blazer, как правило, маломерит, особенно для людей с широкой стопой, поэтому рекомендуется брать на полразмера или на размер больше. Верх не отличается высокой воздухопроницаемостью — есть только несколько вентиляционных отверстий, так что для жаркой погоды это не лучший выбор. Blazer Mid имеет более выраженный ретро-стиль 70-х и подходит для ношения с высокими носками, а Blazer Low более минималистична и универсальна.",
+      tech: "Вулканизация — это метод соединения верха и подошвы под воздействием тепла и давления. Он даёт прочное, но менее гибкое соединение, чем клеевое.",
+      desc: "Универсальная модель для повседневных образов. Рекомендуется брать на полразмера больше.",
+      details: "Кожа + резина."
+    },
+    monarch: {
+      name: "Nike Air Monarch IV",
+      category: "Обувь",
+      tags: ["air"],
+      photo: "mon.jpg",
+      story: "Nike Air Monarch IV — это модель 2009 года, которая изначально создавалась как недорогая тренировочная обувь для мужчин старшего возраста с широкой стопой, а позже стала культовой в мире моды как «дедушкины кроссовки» (dad shoes). Дизайн второй версии разработал Джейсон Мейден, который позже стал директором Air Jordan, а четвёртая итерация получила перфорацию и более «быстрый» силуэт. Главная технология — скрытая полноразмерная Air-Sole в пяточной и передней части стопы, которая обеспечивает мягкую амортизацию на каждом шаге. Верх выполнен из комбинации натуральной и синтетической кожи (около 54% кожи / 43% синтетики), что даёт долговечность и поддержку, но делает модель недышащей. Подошва — массивная резиновая с протектором для сцепления на разных поверхностях. Модель доступна в сверхшироких полнотах до 4E, что редкость для Nike.",
+      tech: "Nike Air — герметичная капсула с воздухом в подошве. Работает как пружина: гасит удар при шаге и возвращает энергию. Поэтому нога меньше устаёт за день.",
+      desc: "Nike Air Monarch IV — это недорогие, прочные и очень удобные для широкой стопы кроссовки с полноразмерной амортизацией Air, которые отлично подходят для длительной прогулки.",
+      details: "Кожа + резина с капсулой Air в пятке."
+    },
+    pegasus41: {
+      name: "Nike Pegasus 41",
+      category: "Обувь",
+      tags: ["air zoom"],
+      photo: "peg41.jpg",
+      story: "Nike Pegasus 41 — это представитель 41-го поколения одной из самых долгоживущих беговых линеек Nike (с 1983 года), который в 2024 году получил ключевое обновление в виде полностью новой пены ReactX и улучшенного верха из инженерной сетки. В отличие от предыдущих моделей, где ReactX только появлялась, здесь она используется в полной мере, обеспечивая на 13% больше энергоотдачи, чем прежняя пена React, и при этом снижая углеродный след на 43%. Конструкция амортизации включает две капсулы Air Zoom (в пятке и носке), окружённые пеной ReactX, что даёт упругую и энергичную амортизацию для повседневных пробежек по асфальту.",
+      tech: "Air Zoom — это технология амортизации Nike, которая за счет натянутых эластичных волокон внутри воздушной подушки обеспечивает исключительно быструю реакцию и упругость, помогая спортсменам чувствовать себя легче и быстрее при каждом шаге.",
+      desc: "Универсальные повседневные беговые кроссовки с улучшенной энергоотдачей за счёт пены ReactX и двойной амортизации Air Zoom, подходящие для асфальта и лёгкого бездорожья.",
+      details: "Верх модели выполнен из обновлённой инженерной сетки, которая стала легче и воздухопроницаемее по сравнению с Pegasus 40, а также получила более широкую переднюю часть для стабильности. Подошва сохранила классический вафельный протектор, который обеспечивает хорошее сцепление не только на асфальте, но и на грунтовых дорожках."
+    },
+    quest6: {
+      name: "Nike Quest 6",
+      category: "Обувь",
+      tags: ["midfoot band"],
+      photo: "quest6.jpg",
+      story: "Nike Quest 6 — это бюджетная дорожная беговая модель, позиционирующаяся как «доступная альтернатива Pegasus»: она использует простую, но мягкую пеноматериал и фирменную систему фиксации среднего отдела стопы, подходит для новичков в беге и повседневных пробежек, но не обладает ярко выраженной энергоотдачей или легкостью, присущей профессиональным беговым моделям.",
+      tech: "Основная технология: главная особенность — система фиксации среднего отдела стопы (midfoot band), которая затягивается вместе со шнуровкой, обеспечивая стабильность и поддержку стопы. В межподошве используется сверхмягкая пеноматериал, высота увеличена по сравнению с Quest 5, обеспечивая более мягкую и отзывчивую амортизацию при беге.",
+      desc: "Недорогая и прочная обувь для бега.",
+      details: ""
+    },
+    techfleece: {
+      name: "Nike Tech Fleece",
+      category: "Текстиль",
+      tags: ["Tech Fleece"],
+      photo: "techfleece.jpeg",
+      story: "В 2013 году Nike представила Tech Fleece — и это была не просто новая ткань, а попытка переосмыслить то, как должна ощущаться повседневная одежда. До этого флис ассоциировался с чем-то тёплым, но громоздким. Tech Fleece изменил правила: он грел так же, как плотный флис, но весил заметно меньше и выглядел гладко с обеих сторон.\nСекрет в конструкции. Вместо традиционного ворсистого материала Tech Fleece сделан из двух слоёв хлопкового джерси, соединённых со специальной синтетической прослойкой. Эта прослойка удерживает тепло тела между слоями, не добавляя ткани объёма. Поверхность остаётся гладкой — поэтому вещи Tech Fleece выглядят аккуратно и в спортзале, и в городе. Состав обычно около 53% хлопка и 47% полиэстера.\nПервые модели вышли в рамках линейки Tech Pack и сразу стали культовыми. Зауженные джоггеры Tech Fleece буквально смели с полок — они продавались волнами, и каждый ресток исчезал за считанные дни. Именно эти штаны во многом сняли стигму со спортивных штанов как одежды для повседневной носки. Со временем технологию перенесли и на обувь: в 2015 году Tech Fleece появился на верхах Air Huarache, Roshe One и других моделей.\nСегодня Tech Fleece — это уже не просто ткань, а узнаваемый силуэт и часть культуры. Его носят и спортсмены, и музыканты, и те, кто просто ценит комфорт без лишнего веса. И это тот случай, когда технология не просто работает — она меняет привычки.",
+      tech: "Tech Fleece — это двухслойный материал: хлопковое джерси с обеих сторон и синтетическая прослойка между ними. Прослойка удерживает тепло тела, не добавляя объёма. Ткань гладкая снаружи и внутри, поэтому выглядит аккуратно и подходит для повседневной носки. Состав обычно около 53% хлопка и 47% полиэстера.",
+      desc: "Tech Fleece — это выбор для тех, кто ценит тепло без лишнего объёма. Худи, джоггеры и куртки этой линейки выглядят аккуратно, хорошо сидят и подходят как для города, так и для прохладной погоды. Хороший выбор для покупателя, которому нужна универсальная вещь на межсезонье, которая не выглядит как спортивная форма.",
+      details: "Состав: около 53% хлопка, 47% полиэстера. Уход: машинная стирка. Особенности: гладкая поверхность с обеих сторон, минимум швов, карманы Tech с молнией, эластичные манжеты."
+    }
+  };
+
+  // ============================================
+  // ТАЙМЛАЙН
+  // ============================================
+  const history = [
+    {
+      year: "1964",
+      title: "Blue Ribbon Sports",
+      short: "Фил Найт и Билл Бауэрман основывают компанию Blue Ribbon Sports — дистрибьютора японских кроссовок Onitsuka Tiger в США.",
+      more: [
+        "Фил Найт был бегуном в Университете Орегона, а Билл Бауэрман — его тренером. Бауэрман экспериментировал с обувью для своих спортсменов: переделывал подошвы, добавлял амортизацию, искал более лёгкие материалы.",
+        "Найт, путешествуя по Японии, договорился о поставках кроссовок Onitsuka Tiger в США. Первые пары он продавал прямо из багажника автомобиля на легкоатлетических соревнованиях.",
+        "Так началась компания, которая через несколько лет станет Nike. Название Blue Ribbon Sports просуществует до 1971 года."
+      ]
+    },
+    {
+      year: "1971",
+      title: "Появление swoosh",
+      short: "Компания получает имя Nike (в честь греческой богини победы). Студентка Кэролин Дэвидсон за 35 долларов рисует логотип-swoosh.",
+      more: [
+        "Название Nike предложил Джефф Джонсон — один из первых сотрудников. Оно отсылает к греческой богине победы Нике. Идея показалась удачной: короткое, звучное, с отсылкой к спорту.",
+        "Логотип заказали студентке-дизайнеру Кэролин Дэвидсон из Портлендского государственного университета (Portland State University). Она нарисовала знак за 35 долларов — по её собственным словам, «не особенно вдохновляясь».",
+        "Сам swoosh поначалу не впечатлил основателей. Но со временем он стал одним из самых узнаваемых символов в мире — и сегодня его знают даже те, кто далёк от спорта."
+      ]
+    },
+    {
+      year: "1972",
+      title: "Первые кроссовки Nike",
+      short: "Выпущена модель Nike Cortez — первая собственная беговая модель компании. Она становится популярной и за пределами бегового сообщества.",
+      more: [
+        "Cortez стала первой моделью, выпущенной под именем Nike после разрыва с Onitsuka Tiger. Её разработал Билл Бауэрман — с более мягкой подошвой и усиленной пяткой.",
+        "Модель быстро полюбилась бегунам, а затем и обычным людям: удобная, лёгкая, узнаваемая. Cortez до сих пор выпускается и остаётся одной из самых продаваемых моделей бренда.",
+        "Именно с Cortez началась история Nike как самостоятельного производителя, а не просто дистрибьютора."
+      ]
+    },
+    {
+      year: "1979",
+      title: "Технология Nike Air",
+      short: "Впервые появляется амортизация Nike Air — подушка с газом в подошве. Технология станет визитной карточкой бренда на десятилетия.",
+      more: [
+        "Технологию разработал аэрокосмический инженер Фрэнк Рудди: он придумал герметичную подушку с газом в подошве, которая амортизирует при беге и ходьбе. Nike внедрила эту идею в спортивную обувь.",
+        "Технология получила название Nike Air. Сначала она использовалась в беговых моделях, но быстро перебралась в баскетбол, теннис и повседневную обувь.",
+        "Nike Air стала не просто технологией, а частью айдентики бренда. Сегодня без неё сложно представить Air Force 1, Air Max и множество других моделей."
+      ]
+    },
+    {
+      year: "1982",
+      title: "Air Force 1",
+      short: "Выходит баскетбольная Air Force 1 — первая модель с технологией Air. Сегодня это одна из самых продаваемых и культовых моделей Nike.",
+      more: [
+        "Air Force 1 создавалась как баскетбольная обувь для профессиональных игроков. Она стала первой моделью, в которой применили Nike Air в баскетболе.",
+        "Модель быстро вышла за пределы площадки: её начали носить на улицах, в школе, в повседневной жизни. Кожаный верх, узнаваемый силуэт и комфорт сделали её универсальной.",
+        "За десятилетия Air Force 1 пережила множество переизданий и коллабораций. Сегодня это одна из самых продаваемых моделей Nike в мире — и почти в каждом магазине она стоит на видном месте."
+      ]
+    },
+    {
+      year: "1987",
+      title: "Air Max",
+      short: "Представлена Air Max 1 с видимой подушкой Air в подошве. Дизайн Тинкера Хэтфилда произвёл революцию в индустрии.",
+      more: [
+        "Дизайнер Тинкер Хэтфилд предложил смелую идею: сделать подушку Air не скрытой внутри подошвы, а видимой. Вдохновением послужил парижский Центр Помпиду, где все коммуникации вынесены наружу. Так родилась Air Max 1.",
+        "Поначалу идея казалась рискованной: открытая подушка могла повредиться. Но технология оказалась надёжной, а внешний вид — настолько узнаваемым, что стал символом бренда. С тех пор окно в пятке — визитная карточка линейки.",
+        "С тех пор линейка Air Max выросла в целое семейство: Air Max 90, 95, 97, 270, 720 и другие. Видимая амортизация — по-прежнему главный аргумент для покупателей."
+      ]
+    },
+    {
+      year: "1988",
+      title: "Just Do It",
+      short: "Запущен слоган Just Do It — один из самых известных в истории рекламы. Его авторство приписывают агентству Wieden+Kennedy.",
+      more: [
+        "Слоган придумало агентство Wieden+Kennedy. По легенде, идею подсказала последняя фраза преступника Гэри Гилмора перед казнью: «Let's do it». Из неё родилось «Just Do It».",
+        "Кампания стартовала с рекламы, где пожилой бегун Уолт Стэк бежит по мосту в Сан-Франциско. Ролик стал культовым.",
+        "Слоган оказался настолько универсальным, что живёт уже несколько десятилетий. Он давно стал частью поп-культуры и ассоциируется не только со спортом, но и с решимостью вообще."
+      ]
+    },
+    {
+      year: "2000-е",
+      title: "Технологии для бега",
+      short: "Развиваются линейки Pegasus, React и ZoomX — беговые технологии, которые сегодня есть в каждом магазине Nike.",
+      more: [
+        "В 2000-х Nike активно инвестировала в беговые технологии. Появились пены нового поколения: сначала Lunar, затем React и ZoomX — лёгкие и с высоким возвратом энергии.",
+        "Линейка Pegasus стала одной из самых популярных беговых моделей в мире. Она обновляется каждый год и остаётся выбором номер один для многих бегунов-любителей.",
+        "Технологии React и ZoomX сегодня используются не только в беге, но и в баскетболе, тренировках и повседневной обуви. Именно эти разработки во многом определяют то, что стоит на полках магазинов Nike."
+      ]
+    },
+    {
+      year: "Сегодня",
+      title: "Nike в мире",
+      short: "Nike — один из крупнейших производителей спортивной одежды и обуви. Модели Air Force 1, Dunk и Air Max остаются бестселлерами.",
+      more: [
+        "Сегодня Nike — глобальная компания, которая производит обувь, одежду и аксессуары для десятков видов спорта. Бренд сотрудничает с крупнейшими спортсменами и клубами мира.",
+        "Модели Air Force 1, Dunk и Air Max остаются бестселлерами и в наших магазинах. Покупатели часто спрашивают именно их — и знание истории помогает увереннее рассказать о модели.",
+        "Понимание ключевых вех бренда — это не просто эрудиция. Это инструмент, который помогает выстраивать разговор с покупателем и объяснять, почему та или иная модель стоит своих денег."
+      ]
+    }
+  ];
+
+  const timelineEl = document.getElementById('timeline');
+  history.forEach((item, i) => {
+    const el = document.createElement('div');
+    el.className = 'timeline-item';
+    el.style.animationDelay = (i * 0.06) + 's';
+    el.innerHTML = `
+      <div class="timeline-year">${item.year}</div>
+      <div class="timeline-title">${item.title} <span class="more-hint">подробнее →</span></div>
+      <div class="timeline-text">${item.short}</div>
+    `;
+    el.addEventListener('click', () => openModal(item));
+    timelineEl.appendChild(el);
+  });
+
+  // ============================================
+  // МОДАЛЬНОЕ ОКНО
+  // ============================================
+  const modalOverlay = document.getElementById('modal-overlay');
+  const modalYear = document.getElementById('modal-year');
+  const modalTitle = document.getElementById('modal-title');
+  const modalText = document.getElementById('modal-text');
+
+  function openModal(item) {
+    modalYear.textContent = item.year;
+    modalTitle.textContent = item.title;
+    modalText.innerHTML = item.more.map(p => `<p>${p}</p>`).join('');
+    modalOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
+  });
+
+  // ============================================
+  // ТЕМА
+  // ============================================
+  const themeToggle = document.getElementById('theme-toggle');
+  function applyTheme(theme) {
+    if (theme === 'light') {
+      document.body.classList.add('light');
+      themeToggle.textContent = '🌙';
+    } else {
+      document.body.classList.remove('light');
+      themeToggle.textContent = '☀';
+    }
+  }
+  applyTheme(localStorage.getItem('nike-theme') || 'dark');
+  themeToggle.addEventListener('click', () => {
+    const next = document.body.classList.contains('light') ? 'dark' : 'light';
+    applyTheme(next);
+    localStorage.setItem('nike-theme', next);
+  });
+
+  // ============================================
+  // СЧЁТЧИКИ
+  // ============================================
+  function plural(n, one, few, many) {
+    const m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return one;
+    if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return few;
+    return many;
+  }
+  const shoesCount = Object.values(models).filter(m => m.category === 'Обувь').length;
+  const textileCount = Object.values(models).filter(m => m.category === 'Текстиль').length;
+  document.getElementById('count-shoes').textContent = `${shoesCount} ${plural(shoesCount, 'модель', 'модели', 'моделей')}`;
+  document.getElementById('count-textile').textContent = `${textileCount} ${plural(textileCount, 'модель', 'модели', 'моделей')}`;
+
+  // ============================================
+  // НАВИГАЦИЯ
+  // ============================================
+  const screens = {
+    home: document.getElementById('screen-home'),
+    category: document.getElementById('screen-category'),
+    model: document.getElementById('screen-model'),
+    history: document.getElementById('screen-history')
+  };
+
+  function showScreen(name) {
+    Object.values(screens).forEach(s => s.classList.remove('visible'));
+    screens[name].classList.add('visible');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ============================================
+  // ВКЛАДКИ
+  // ============================================
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = {
+    models: document.getElementById('panel-models'),
+    tech: document.getElementById('panel-tech')
+  };
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      Object.values(panels).forEach(p => p.classList.remove('visible'));
+      panels[btn.dataset.tab].classList.add('visible');
+    });
+  });
+
+  function resetTabs() {
+    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === 'models'));
+    Object.values(panels).forEach(p => p.classList.remove('visible'));
+    panels.models.classList.add('visible');
+  }
+
+  // ============================================
+  // КАТЕГОРИЯ + ПОИСК + ТЕХНОЛОГИИ
+  // ============================================
+  const categoryTitle = document.getElementById('category-title');
+  const tilesModels = document.getElementById('tiles-models');
+  const searchInput = document.getElementById('model-search');
+  const searchEmpty = document.getElementById('search-empty');
+  const tilesTech = document.getElementById('tiles-tech');
+  let currentCategory = 'Обувь';
+  let currentSearch = '';
+
+  function renderModelTiles(cat) {
+    const query = currentSearch.trim().toLowerCase();
+    const items = Object.keys(models).filter(key => {
+      const m = models[key];
+      if (m.category !== cat) return false;
+      if (!query) return true;
+      const haystack = (m.name + ' ' + (m.tags || []).join(' ')).toLowerCase();
+      return haystack.includes(query);
+    });
+
+    tilesModels.innerHTML = '';
+    searchEmpty.style.display = items.length ? 'none' : 'block';
+
+    items.forEach((key, i) => {
+      const m = models[key];
+      const tile = document.createElement('button');
+      tile.className = 'tile-model';
+      tile.style.animationDelay = (i * 0.05) + 's';
+      tile.innerHTML = `
+        <div class="thumb-photo">
+          ${m.photo ? `<img src="${m.photo}" alt="${m.name}">` : 'фото модели'}
+        </div>
+        <div class="tile-info">
+          <div>
+            <div class="m-name">${m.name}</div>
+            <div class="m-tag">${m.tags[0] || ''}</div>
+          </div>
+          <span class="m-arrow">→</span>
+        </div>
+      `;
+      tile.addEventListener('click', () => openModel(key));
+      tilesModels.appendChild(tile);
+    });
+  }
+
+  function renderTechTiles(cat) {
+    const techMap = {};
+    Object.keys(models).forEach(key => {
+      const m = models[key];
+      if (m.category !== cat || !m.tech) return;
+      const techName = (m.tags && m.tags[0]) ? m.tags[0] : 'Технология';
+      if (!techMap[techName]) techMap[techName] = { text: m.tech, models: [] };
+      techMap[techName].models.push(m.name);
+    });
+
+    tilesTech.innerHTML = '';
+    const names = Object.keys(techMap);
+    if (!names.length) {
+      tilesTech.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">🧪</div>
+          <div class="empty-title">Пока нет данных о технологиях</div>
+          <div class="empty-text">Добавьте поле tech и тег к моделям этой категории — и они появятся здесь автоматически.</div>
+        </div>
+      `;
+      return;
+    }
+
+    names.forEach((techName, i) => {
+      const t = techMap[techName];
+      const el = document.createElement('div');
+      el.className = 'tile-tech';
+      el.style.animationDelay = (i * 0.05) + 's';
+      el.innerHTML = `
+        <div class="t-tech-name">${techName}</div>
+        <div class="t-tech-text">${t.text}</div>
+        <div class="t-tech-models">Модели: ${t.models.join(', ')}</div>
+      `;
+      tilesTech.appendChild(el);
+    });
+  }
+
+  function openCategory(cat) {
+    currentCategory = cat;
+    currentSearch = '';
+    searchInput.value = '';
+    categoryTitle.textContent = cat;
+    resetTabs();
+    renderModelTiles(cat);
+    renderTechTiles(cat);
+    showScreen('category');
+  }
+
+  searchInput.addEventListener('input', (e) => {
+    currentSearch = e.target.value;
+    renderModelTiles(currentCategory);
+  });
+
+  document.querySelectorAll('.tile-big[data-cat]').forEach(tile => {
+    tile.addEventListener('click', () => openCategory(tile.dataset.cat));
+  });
+
+  // ============================================
+  // КАРТОЧКА
+  // ============================================
+  const cardEl = document.getElementById('card');
+
+  function openModel(key) {
+    const m = models[key];
+    if (!m) return;
+
+    const photoHtml = m.photo
+      ? `<div class="photo"><img src="${m.photo}" alt="${m.name}"></div>`
+      : `<div class="photo">фото модели</div>`;
+
+    const storyHtml = m.story
+      ? `<div class="story-section">
+           <h4>История модели</h4>
+           ${m.story
+              .replace(/([.!?])(?=[А-ЯA-ZЁ])/g, '$1 ')
+              .split('\n')
+              .map(p => `<p>${p.trim()}</p>`)
+              .filter(p => p !== '<p></p>')
+              .join('')}
+         </div>`
+      : '';
+
+    const techSection = m.tech ? `<div class="section"><h4>Технология</h4><p>${m.tech}</p></div>` : '';
+    const descSection = m.desc ? `<div class="section"><h4>Для покупателя</h4><p>${m.desc}</p></div>` : '';
+    const detailsSection = m.details ? `<div class="section"><h4>Детали</h4><p>${m.details}</p></div>` : '';
+
+    cardEl.innerHTML = `
+      <h2>${m.name}</h2>
+      <div class="tags">${m.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      ${photoHtml}
+      ${storyHtml}
+      ${techSection}
+      ${descSection}
+      ${detailsSection}
+    `;
+
+    cardEl.style.animation = 'none';
+    cardEl.offsetHeight;
+    cardEl.style.animation = 'fadeUp .28s ease';
+
+    showScreen('model');
+  }
+
+  // ============================================
+  // КНОПКИ
+  // ============================================
+  document.getElementById('back-home').addEventListener('click', () => showScreen('home'));
+  document.getElementById('back-to-category').addEventListener('click', () => openCategory(currentCategory));
+  document.getElementById('back-from-history').addEventListener('click', () => showScreen('home'));
+  document.getElementById('logo').addEventListener('click', () => showScreen('home'));
+  document.getElementById('tile-history').addEventListener('click', () => showScreen('history'));
+
+</script>
+
+</body>
+</html>
